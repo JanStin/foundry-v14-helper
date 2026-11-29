@@ -6,13 +6,24 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "playwright test",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "package": "npm run build && node tools/package.mjs",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:report": "playwright show-report",
-    "browser:install": "node scripts/install-browser.mjs"
+    "browser:install": "node tools/install-browser.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "fflate": "0.8.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   }
 }

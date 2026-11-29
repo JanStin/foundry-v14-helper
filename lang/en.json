@@ -1,0 +1,17 @@
+{
+  "FVH": {
+    "Error": "Foundry VTT Helper error",
+    "LightOn": "Light on",
+    "LightOff": "Light off",
+    "LightHelp": "Left click: toggle light. Right click: light configuration.",
+    "WallTitle": "Edit selected walls",
+    "WallHelp": "Only edited fields are applied to all selected walls. Coordinates are preserved.",
+    "Mixed": "Mixed values",
+    "SceneChanged": "The scene changed. Reopen the wall editor.",
+    "WallUnavailable": "Some walls were deleted or are not editable. Reopen the editor.",
+    "Settings": {
+      "Lighting": { "Name": "Light source bulbs", "Hint": "Left click a bulb to toggle its light; right click opens the standard configuration. Applies immediately." },
+      "Walls": { "Name": "Bulk wall editing", "Hint": "Double click a selected wall to edit selected walls together without changing coordinates. Applies immediately." }
+    }
+  }
+}

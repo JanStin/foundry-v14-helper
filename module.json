@@ -1,0 +1,14 @@
+{
+  "id": "foundry-v14-helper",
+  "title": "Foundry VTT Helper",
+  "description": "Независимые улучшения освещения и редактирования стен Foundry VTT 14.",
+  "version": "0.1.0",
+  "compatibility": { "minimum": "14.369", "verified": "14.369", "maximum": "14" },
+  "authors": [{ "name": "Foundry VTT Helper contributors" }],
+  "esmodules": ["scripts/module.js"],
+  "styles": ["styles/helper.css"],
+  "languages": [
+    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ]
+}

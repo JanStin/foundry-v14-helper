@@ -1,0 +1,66 @@
+name: Publish approved release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Подтверждённая версия X.Y.Z из module.json и CHANGELOG.md"
+        required: true
+        type: string
+      approved:
+        description: "Подтверждаю состав версии, функциональные проверки и публикацию"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: ${{ inputs.approved }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Сборка только подтверждённой версии
+        run: npm run package
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Публикация установочного архива и манифеста
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_COMMIT: ${{ github.sha }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if git rev-parse --verify "refs/tags/v$RELEASE_VERSION" >/dev/null 2>&1; then
+            echo "Версия уже имеет тег; выберите новый номер."
+            exit 1
+          fi
+          gh release create "v$RELEASE_VERSION" release/module.zip release/module.json \
+            --target "$RELEASE_COMMIT" \
+            --title "Foundry VTT Helper $RELEASE_VERSION" \
+            --notes-file release-notes.tmp

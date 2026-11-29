@@ -5,6 +5,10 @@ node_modules/
 /blob-report/
 /playwright/.auth/
 /coverage/
+/dist/
+/scripts/
+/release/
+/release-notes.tmp
 *.log
 .DS_Store
 Thumbs.db
