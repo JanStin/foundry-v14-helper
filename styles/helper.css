@@ -14,3 +14,12 @@
 .fvh-bulk-note { padding: 8px; border: 1px solid var(--color-border-light-primary, #888); border-radius: 4px; }
 .fvh-mixed-label { font-size: .85em; font-style: italic; }
 .fvh-bulk-wall [data-fvh-mixed="true"] { outline: 1px dashed var(--color-border-highlight, #a78b4d); }
+.fvh-reaction-status {
+  display: inline-block;
+  margin-inline-end: 0.3rem;
+  color: var(--color-warm-1, #dbad40);
+}
+
+.fvh-reaction-status.is-spent {
+  color: var(--color-text-secondary, #786e63);
+}

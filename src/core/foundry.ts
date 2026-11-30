@@ -51,6 +51,7 @@ export interface FoundryRuntime {
   game: {
     ready: boolean;
     version: string;
+    system?: { id: string };
     user: { isGM: boolean };
     settings: {
       register(namespace: string, key: string, options: Data): void;

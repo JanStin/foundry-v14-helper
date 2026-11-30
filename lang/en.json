@@ -1,5 +1,18 @@
 {
   "FVH": {
+    "GuidanceTitle": "Guidance",
+    "GuidancePrompt": "Add 1d4 to this skill check?",
+    "GuidanceConfirm": "Add 1d4",
+    "GuidanceDecline": "Roll without bonus",
+    "ReactionSpent": "This character has already used their reaction.",
+    "ReactionAvailable": "Reaction available",
+    "ReactionUsed": "Reaction spent",
+    "ReactionUse": "Use reaction",
+    "ReactionIgnore": "Ignore",
+    "ReactionOffer": "{actor} can use {action}. Source: {target}.",
+    "OpportunityAttack": "Opportunity attack",
+    "UnarmedStrike": "Unarmed Strike",
+    "OpportunityChoice": "Choose how to make the opportunity attack",
     "Error": "Foundry VTT Helper error",
     "LightOn": "Light on",
     "LightOff": "Light off",
@@ -9,9 +22,20 @@
     "Mixed": "Mixed values",
     "SceneChanged": "The scene changed. Reopen the wall editor.",
     "WallUnavailable": "Some walls were deleted or are not editable. Reopen the editor.",
+    "HealerReroll": "Healer: ones were rerolled. Expand the roll to see the original and replacement dice.",
+    "HealerSelectTarget": "Select one target for Battle Medic.",
+    "HealerNoDie": "The target has no available Hit Dice.",
+    "HealerNoKit": "Battle Medic requires an available use of a Healer's Kit.",
+    "HealerNoOwner": "An online target owner and GM are needed to approve this use.",
+    "HealerApprovalRequest": "Battle Medic: {healer} offers to heal {target}. The target's owner can approve spending one Hit Die ({die}).",
+    "HealerApprove": "Spend one Hit Die",
+    "HealerApproved": "The target's owner approved spending one Hit Die.",
     "Settings": {
+      "Reactions": { "Name": "Reactions (D&D)", "Hint": "Offer supported reactions and track their use during combat." },
+      "Guidance": { "Name": "Guidance (D&D)", "Hint": "Offer Guidance on skill checks outside combat for characters who know the cantrip." },
       "Lighting": { "Name": "Light source bulbs", "Hint": "Left click a bulb to toggle its light; right click opens the standard configuration. Applies immediately." },
-      "Walls": { "Name": "Bulk wall editing", "Hint": "Double click a selected wall to edit selected walls together without changing coordinates. Applies immediately." }
+      "Walls": { "Name": "Bulk wall editing", "Hint": "Double click a selected wall to edit selected walls together without changing coordinates. Applies immediately." },
+      "Healer": { "Name": "Healer feat (D&D)", "Hint": "Automatically rerolls ones on eligible healing dice." }
     }
   }
 }
